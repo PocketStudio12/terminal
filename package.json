@@ -5,7 +5,7 @@
   "description": "Offline browser-based Termux terminal",
   "main": "server.js",
   "engines": {
-    "node": "22.x"
+    "node": "24.x"
   },
   "scripts": {
     "build": "npm install",
