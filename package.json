@@ -1,0 +1,17 @@
+{
+  "name": "pocketterminal",
+  "version": "1.0.0",
+  "description": "Offline browser-based Termux terminal",
+  "main": "server.js",
+  "scripts": {
+    "build": "npm install",
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "ws": "^8.18.3",
+    "node-pty": "^1.1.0"
+  }
+}
+
