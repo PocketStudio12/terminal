@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PocketTerminal</title>
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/xterm/css/xterm.css">
+<style>
+body {
+    margin: 0;
+    background: #090d12;
+    color: white;
+}
+#terminal {
+    height: 100vh;
+    padding: 5px;
+    box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+<div id="terminal"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/xterm/lib/xterm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit/lib/xterm-addon-fit.js"></script>
+
+<script>
+const term = new Terminal({
+    cursorBlink: true,
+    theme: {
+        background: "#090d12",
+        foreground: "#eeeeee"
+    }
+});
+
+const fit = new FitAddon.FitAddon();
+term.loadAddon(fit);
+term.open(document.getElementById("terminal"));
+fit.fit();
+
+const ws = new WebSocket(
+    "ws://" + location.host
+);
+
+ws.onopen = () => term.writeln("PocketTerminal connected");
+ws.onmessage = e => term.write(e.data);
+
+term.onData(data => {
+    if (ws.readyState === WebSocket.OPEN)
+        ws.send(data);
+});
+
+window.addEventListener("resize", () => fit.fit());
+</script>
+</body>
+  </html>
+  
