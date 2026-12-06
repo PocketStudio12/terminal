@@ -1,8 +1,12 @@
+
 {
   "name": "pocketterminal",
   "version": "1.0.0",
   "description": "Offline browser-based Termux terminal",
   "main": "server.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "build": "npm install",
     "dev": "node server.js",
@@ -14,4 +18,3 @@
     "node-pty": "^1.1.0"
   }
 }
-
